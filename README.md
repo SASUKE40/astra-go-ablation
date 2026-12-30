@@ -1,4 +1,4 @@
-# The Missing Search Baseline in Astra’s Go Test
+# Astra code policy ablation
 
 [Open the dashboard](https://edward40.com/astra-go-ablation/) · [Ablation](https://edward40.com/astra-go-ablation/#ablation) · [Original study](https://trinkle23897.github.io/beating-neural-nets/#en)
 
