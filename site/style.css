@@ -339,7 +339,6 @@ header h1 img {flex:none}
   line-height: 1.2;
   font-size: clamp(.84rem, 1.9cqw, 1.25rem);
 }
-.win-rates .older {--series: #bd451e}
 .win-rates .direct {--series: #a52070}
 .win-rates .policy {--series: #2455bf}
 .win-rates .search-only {--series: var(--search)}
@@ -348,7 +347,7 @@ header h1 img {flex:none}
   grid-row: 1;
   align-self: end;
   height: calc(100% * var(--wins) / var(--games));
-  width: 77%;
+  width: 58%;
   justify-self: center;
   border-radius: 3px 3px 0 0;
   background: var(--series);
