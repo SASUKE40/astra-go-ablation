@@ -51,13 +51,13 @@ SOFTWARE.
 <meta property="og:title" content="Astra code policy ablation">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://edward40.com/astra-go-ablation/">
-<meta property="og:image" content="https://edward40.com/astra-go-ablation/astra-go-comparison.png?v=63">
+<meta property="og:image" content="https://edward40.com/astra-go-ablation/astra-go-comparison.png?v=63-pair">
 <meta property="og:image:width" content="2700">
 <meta property="og:image:height" content="1530">
-<meta property="og:image:alt" content="Win rates vs. Pachi 500. Weng reported 75% for the 6.3 Astra policy and 18.75% for direct play. In 32 matched games per player, search alone won 96.88%, Astra with search 71.88%, Astra policy 68.75%, and direct Astra 0%.">
+<meta property="og:image:alt" content="Win rates vs. Pachi 500. Weng reported 75% for the 6.3 Astra policy and 18.75% for direct play. In 32 matched games per player, 6.3 Astra + search won 71.88% (23/32) and the 6.3 Astra policy won 68.75% (22/32).">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="./fonts/face.css">
-<link rel="stylesheet" href="./style.css?v=63">
+<link rel="stylesheet" href="./style.css?v=63-pair">
 <link rel="icon" href="./go.svg" type="image/svg+xml">
 <style>.panel:has(#gp01:checked) .gp01{display:block}
 .panel:has(#gp02:checked) .gp02{display:block}
@@ -446,7 +446,7 @@ SOFTWARE.
 <header><h1><img src="./go.svg" width="38" height="38" alt="">Astra code policy ablation</h1></header><div class="columns"><section class="compare">
 <section class="win-rates" aria-labelledby="win-title">
   <div class="chart-title">
-    <h2 id="win-title"><a href="./astra-go-comparison.png?v=63" aria-label="Win rates vs. Pachi 500, full-size chart">Win rates vs. Pachi 500</a></h2>
+    <h2 id="win-title"><a href="./astra-go-comparison.png?v=63-pair" aria-label="Win rates vs. Pachi 500, full-size chart">Win rates vs. Pachi 500</a></h2>
     <span>19×19 Go</span>
   </div>
   <div class="matchups">
@@ -471,17 +471,11 @@ SOFTWARE.
       <div class="plot">
         <div class="scale" aria-hidden="true"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div>
         <ul class="series">
-          <li class="direct zero" style="--wins:0">
-            <b>6.3 Astra<br>direct</b><strong>0%</strong><span>0/32</span>
-          </li>
-          <li class="policy" style="--wins:22">
-            <b>6.3 Astra<br>policy</b><strong>68.75%</strong><span>22/32</span>
-          </li>
           <li class="assisted" style="--wins:23">
             <b>6.3 Astra<br>+ search</b><strong>71.88%</strong><span>23/32</span>
           </li>
-          <li class="search-only" style="--wins:31">
-            <b>Search<br>alone</b><strong>96.88%</strong><span>31/32</span>
+          <li class="policy" style="--wins:22">
+            <b>6.3 Astra<br>policy</b><strong>68.75%</strong><span>22/32</span>
           </li>
         </ul>
       </div>
@@ -490,7 +484,7 @@ SOFTWARE.
   <div class="budgets">
     <span><b class="policy">6.3 Astra policy</b> Up to 3,072 visits per move</span>
     <span><b class="direct">Direct</b> No search tool</span>
-    <span><b class="search-only">Our search</b> 3,072 simulations per move</span>
+    <span><b>Our search</b> 3,072 simulations per move</span>
   </div>
 </section>
 <section id="ablation"><div class="line"><h2>Ablation</h2><small>vs. 6.3 Astra + search · 23/32</small></div><div class="all"><div class="effect" data-condition="direct"><span>6.3 Astra direct</span><small class="absolute">0/32 · 0%</small><small class="change">−23 wins</small><strong>−71.88 pp</strong></div><div class="effect" data-condition="policy"><span>6.3 Astra policy</span><small class="absolute">22/32 · 68.75%</small><small class="change">−1 win</small><strong>−3.13 pp</strong></div><div class="effect" data-condition="search-only"><span>Search alone</span><small class="absolute">31/32 · 96.88%</small><small class="change">+8 wins</small><strong>+25.00 pp</strong></div></div></section></section><section class="inspector" aria-label="Game inspector">

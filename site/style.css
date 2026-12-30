@@ -341,13 +341,12 @@ header h1 img {flex:none}
 }
 .win-rates .direct {--series: #a52070}
 .win-rates .policy {--series: #2455bf}
-.win-rates .search-only {--series: var(--search)}
 .series li, .budgets b {color: var(--series)}
 .series strong {
   grid-row: 1;
   align-self: end;
   height: calc(100% * var(--wins) / var(--games));
-  width: 58%;
+  width: 12cqw;
   justify-self: center;
   border-radius: 3px 3px 0 0;
   background: var(--series);
@@ -357,20 +356,10 @@ header h1 img {flex:none}
   letter-spacing: -.03em;
   color: white;
 }
-.series .zero strong {
-  border-bottom: 3px solid currentColor;
-  border-radius: 0;
-  background: transparent;
-  color: inherit;
-  line-height: 1.5;
-  height: auto;
-  transform: translateY(1px);
-}
 .series b {padding-top: 1.25cqw; letter-spacing: -.025em; font-weight: 600}
 .series span {padding-top: .6cqw; font-weight: 500; color: var(--muted); font-size: .94em}
 .results + .results .plot {margin: 0}
 .results + .results .scale {font-size: 0}
-.results + .results strong {width: 84%}
 .budgets {border-top: var(--line); padding-top: 1.6cqw; gap: .75em; flex-wrap: wrap}
 .budgets b {font-weight: 600; margin-right: .45em}
 @container comparison (max-width: 675px) {
@@ -382,7 +371,7 @@ header h1 img {flex:none}
   .plot, .results + .results .plot {margin-left: 41px}
   .scale, .results + .results .scale {font-size: .76rem}
   .series li {font-size: clamp(.76rem, 3.8cqw, 1rem)}
-  .series strong {font-size: clamp(.82rem, 4.35cqw, 1.3rem)}
+  .series strong {width: 58%; font-size: clamp(.82rem, 4.35cqw, 1.3rem)}
   .series b {padding-top: 8px}
   .series span {padding-top: 4px}
   .budgets {display: grid; gap: 6px; padding-top: 12px}
