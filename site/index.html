@@ -51,13 +51,13 @@ SOFTWARE.
 <meta property="og:title" content="Astra code policy ablation" data-zh-content="Astra code policy 消融实验">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://edward40.com/astra-go-ablation/" data-zh-content="https://edward40.com/astra-go-ablation/?lang=zh">
-<meta property="og:image" content="https://edward40.com/astra-go-ablation/astra-go-comparison-en.png?v=en-2x2" data-zh-content="https://edward40.com/astra-go-ablation/astra-go-comparison.png?v=zh-2x2">
+<meta property="og:image" content="https://edward40.com/astra-go-ablation/astra-go-comparison-en.png?v=en-stack" data-zh-content="https://edward40.com/astra-go-ablation/astra-go-comparison.png?v=zh-stack">
 <meta property="og:image:width" content="2700">
 <meta property="og:image:height" content="1410">
-<meta property="og:image:alt" content="Go win rates against Pachi 500. Jiayi Weng reported 18.75% for the llm teacher (6/32) and 75% for the code policy with search (384/512). In my reproduction, the llm teacher won 0% (0/32) without search and 71.88% (23/32) with MCTS." data-zh-content="围棋对弈胜率。翁家翌的实验中，llm teacher 胜率为 18.75%（6/32），code policy + MCTS 搜索为 75%（384/512）。我的复现中，llm teacher 胜率为 0%（0/32），llm teacher + MCTS 搜索为 71.88%（23/32）。">
+<meta property="og:image:alt" content="Go win rates against Pachi 500. Jiayi Weng reported 18.75% for the llm teacher (6/32) and 75% for the code policy with search (384/512). In the independent reproduction, the llm teacher won 0% (0/32) without search and 71.88% (23/32) with MCTS." data-zh-content="围棋对弈胜率。翁家翌的实验中，llm teacher 胜率为 18.75%（6/32），code policy + MCTS 搜索为 75%（384/512）。独立复现中，llm teacher 胜率为 0%（0/32），llm teacher + MCTS 搜索为 71.88%（23/32）。">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="./fonts/face.css">
-<link rel="stylesheet" href="./style.css?v=2x2">
+<link rel="stylesheet" href="./style.css?v=stack">
 <link rel="icon" href="./go.svg" type="image/svg+xml">
 <style>.panel:has(#gp01:checked) .gp01{display:block}
 .panel:has(#gp02:checked) .gp02{display:block}
@@ -197,7 +197,7 @@ SOFTWARE.
 </header><div class="columns"><section class="compare">
 <section class="win-rates" aria-labelledby="win-title">
   <div class="chart-title">
-    <h2 id="win-title"><a href="./astra-go-comparison-en.png?v=en-2x2" data-zh-href="./astra-go-comparison.png?v=zh-2x2" aria-label="Open the full-size Go win rate chart" data-zh-aria-label="围棋对弈胜率，查看大图" data-zh="围棋对弈胜率">Go win rates</a></h2>
+    <h2 id="win-title"><a href="./astra-go-comparison-en.png?v=en-stack" data-zh-href="./astra-go-comparison.png?v=zh-stack" aria-label="Open the full-size Go win rate chart" data-zh-aria-label="围棋对弈胜率，查看大图" data-zh="围棋对弈胜率">Go win rates</a></h2>
   </div>
   <div class="matchups">
     <section class="results" aria-labelledby="original-results">
@@ -215,10 +215,10 @@ SOFTWARE.
       </div>
     </section>
     <section class="results" aria-labelledby="matched-results">
-      <h3 id="matched-results" data-zh="我的复现结果">My reproduction</h3>
+      <h3 id="matched-results" data-zh="独立复现结果">Independent reproduction</h3>
       <div class="plot" role="group" aria-label="LLM teacher with and without MCTS" data-zh-aria-label="llm teacher 使用和不使用 MCTS 搜索">
         <div class="scale" aria-hidden="true"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div>
-        <ul class="series">
+        <ul class="series stacked">
           <li class="direct zero" style="--wins:0">
             <b>llm teacher</b><strong>0%</strong><span>0/32</span>
           </li>
