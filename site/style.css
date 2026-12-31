@@ -270,18 +270,10 @@ header h1 img {flex:none}
   --series: var(--ink);
   --scale-color: #cbd2db;
 }
-.chart-title {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  color: var(--muted);
-  font-weight: 500;
-}
 .chart-title {padding-bottom: 1.5cqw; border-bottom: 1px solid var(--ink)}
 .chart-title h2 {font-size: clamp(1.22rem, 3.65cqw, 1.95rem); color: var(--ink)}
 .chart-title a {color: inherit}
 .chart-title a:hover {text-decoration: underline; text-underline-offset: 4px}
-.chart-title span {font-size: clamp(.875rem, 2.1cqw, 1.15rem)}
 .matchups {
   --height: clamp(176px, 28.25cqw, 302px);
   display: grid;
