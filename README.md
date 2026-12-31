@@ -2,7 +2,7 @@
 
 [Open the dashboard](https://edward40.com/astra-go-ablation/) · [Ablation](https://edward40.com/astra-go-ablation/#ablation) · [Original study](https://trinkle23897.github.io/beating-neural-nets/#en)
 
-Compare 6.3 Astra direct, 6.3 Astra policy, 6.3 Astra with search, and search alone against Pachi 500 on a 19×19 Go board. Select a game to inspect the moves, search tree, and final position.
+Compare direct play, the code policy, search-assisted play, and search alone against Pachi 500 on a 19×19 Go board. Select a game to inspect the moves, search tree, and final position.
 
 ## Local preview
 
