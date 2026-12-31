@@ -337,8 +337,8 @@ header h1 img {flex:none}
   line-height: 1.2;
   font-size: clamp(.84rem, 1.9cqw, 1.25rem);
 }
-.win-rates .direct, .win-rates .assisted {--series: #c62828}
-.win-rates .policy {--series: #555; --bar-fill: #d6d6d6; --bar-text: #383838}
+.win-rates .direct:not(.zero), .win-rates .assisted {--series: #c62828}
+.win-rates .policy, .win-rates .zero {--series: #555; --bar-fill: #d6d6d6; --bar-text: #383838}
 .series li {color: var(--series)}
 .series strong {
   grid-row: 1;
@@ -354,8 +354,16 @@ header h1 img {flex:none}
   letter-spacing: -.03em;
   color: var(--bar-text, white);
 }
-.series :is(.direct, .assisted) strong {font-size: 1.34em}
-.series :is(.direct, .assisted) b {font-weight: 700}
+.series :is(.direct:not(.zero), .assisted) strong {font-size: 1.34em}
+.series :is(.direct:not(.zero), .assisted) b {font-weight: 700}
+.series .zero strong {
+  background: transparent;
+  color: inherit;
+  height: auto;
+  border-bottom: 3px solid currentColor;
+  border-radius: 0;
+  transform: translateY(1px);
+}
 .series b {padding-top: 1.25cqw; letter-spacing: -.025em; font-weight: 600}
 .series span {padding-top: .6cqw; font-weight: 500; color: var(--muted); font-size: .94em}
 .results + .results .plot {margin: 0}
@@ -369,6 +377,7 @@ header h1 img {flex:none}
   .scale, .results + .results .scale {font-size: .76rem}
   .series li {font-size: clamp(.76rem, 3.8cqw, 1rem)}
   .series strong {width: 58%; font-size: clamp(.82rem, 4.35cqw, 1.3rem)}
+  .results + .results strong {width: 80%}
   .series b {padding-top: 8px}
   .series span {padding-top: 4px}
 }
