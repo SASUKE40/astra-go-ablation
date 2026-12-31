@@ -4,7 +4,7 @@
 
 Compare direct play, the code policy, search-assisted play, and search alone against Pachi 500 on a 19×19 Go board. Select a game to inspect the moves, search tree, and final position.
 
-The default language is English. The header switch updates the URL and keeps the selected game, board view, and continuation. English text lives in the HTML, with Chinese translations in `data-zh` attributes.
+The default language is English. The header switch updates the URL and keeps the selected game and board view. English text lives in the HTML, with Chinese translations in `data-zh` attributes.
 
 ## Local preview
 
