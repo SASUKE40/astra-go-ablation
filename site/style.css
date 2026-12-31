@@ -308,12 +308,14 @@ header h1 img {flex:none}
 .series li > span {padding-top: .6cqw; font-weight: 500; color: var(--muted); font-size: .94em}
 /* The standalone teacher has zero wins. Its mark is the baseline under the assisted bar. */
 .stacked {
-  grid-template-rows: var(--height) auto;
+  grid-template-rows: var(--height) auto auto;
   grid-template-columns: var(--bar-width);
   justify-content: center;
 }
-.stacked li {grid-column: 1; grid-template-rows: auto 1fr auto}
-.stacked .assisted {
+.stacked li {grid-column: 1}
+.stacked .assisted {grid-row: 1 / 4; grid-template-rows: subgrid}
+.stacked .assisted .bar {
+  display: grid;
   grid-row: 1;
   align-self: end;
   height: calc(100% * var(--wins) / var(--games));
@@ -321,10 +323,10 @@ header h1 img {flex:none}
   color: white;
   border-radius: 3px 3px 0 0;
 }
-.stacked .assisted strong {height: auto; background: transparent}
-.stacked .assisted b {padding-top: 0; font-weight: 600}
-.stacked .assisted > span {color: inherit; padding: 0 0 .8em}
-.stacked .zero {grid-row: 2}
+.stacked .assisted strong {grid-area: 1 / 1; align-self: start; height: auto; background: transparent}
+.stacked .assisted b {grid-area: 1 / 1; padding: 0; font-weight: 600}
+.stacked .assisted > span {grid-row: 3; color: var(--series); font-weight: 600}
+.stacked .zero {grid-row: 2; grid-template-rows: auto auto}
 .stacked .zero strong {
   height: auto;
   line-height: 1.3;
