@@ -337,7 +337,7 @@ header h1 img {flex:none}
   line-height: 1.2;
   font-size: clamp(.84rem, 1.9cqw, 1.25rem);
 }
-.win-rates .direct, .win-rates .assisted {--series: var(--accent)}
+.win-rates .direct, .win-rates .assisted {--series: #c62828}
 .win-rates .policy {--series: #555; --bar-fill: #d6d6d6; --bar-text: #383838}
 .series li {color: var(--series)}
 .series strong {
