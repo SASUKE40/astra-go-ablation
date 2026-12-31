@@ -231,9 +231,9 @@ header h1 img {flex:none}
 .matchups {
   --height: clamp(176px, 28.25cqw, 302px);
   display: grid;
-  --bar-width: 19.5cqw;
+  --bar-width: 16.2cqw;
   padding-left: max(5.7cqw, 41px);
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   margin: 2.1cqw 0 1.7cqw;
 }
 .results {
@@ -286,6 +286,7 @@ header h1 img {flex:none}
 }
 .win-rates .policy {--series: #c62828}
 .win-rates .assisted {--series: #2455bf}
+.win-rates .search-only {--series: var(--search)}
 .win-rates .direct {--series: #555; --bar-fill: #d6d6d6; --bar-text: #383838}
 .series li {color: var(--series)}
 .series strong {
@@ -302,9 +303,9 @@ header h1 img {flex:none}
   letter-spacing: -.03em;
   color: var(--bar-text, white);
 }
-.series :is(.policy, .assisted) strong {font-size: 1.34em}
-.series :is(.policy, .assisted) b {font-weight: 700}
-.series b {align-self: center; white-space: nowrap; padding-top: 1.25cqw; letter-spacing: -.025em; font-weight: 600}
+.series :is(.policy, .assisted, .search-only) strong {font-size: 1.34em}
+.series :is(.policy, .assisted, .search-only) b {font-weight: 700}
+.series b {align-self: center; white-space: pre-line; padding-top: 1.25cqw; letter-spacing: -.025em; font-weight: 600}
 .series li > span {padding-top: .6cqw; font-weight: 500; color: var(--muted); font-size: .94em}
 .results + .results .scale {font-size: 0}
 @container comparison (max-width: 540px) {
