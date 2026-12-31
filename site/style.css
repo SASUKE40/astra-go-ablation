@@ -329,8 +329,9 @@ header h1 img {flex:none}
   line-height: 1.2;
   font-size: clamp(.84rem, 1.9cqw, 1.25rem);
 }
-.win-rates .direct:not(.zero), .win-rates .assisted {--series: #c62828}
-.win-rates .policy, .win-rates .zero {--series: #555; --bar-fill: #d6d6d6; --bar-text: #383838}
+.win-rates .direct {--series: #c62828}
+.win-rates .assisted {--series: #2455bf}
+.win-rates .policy {--series: #555; --bar-fill: #d6d6d6; --bar-text: #383838}
 .series li {color: var(--series)}
 .series strong {
   grid-row: 1;
@@ -346,8 +347,8 @@ header h1 img {flex:none}
   letter-spacing: -.03em;
   color: var(--bar-text, white);
 }
-.series :is(.direct:not(.zero), .assisted) strong {font-size: 1.34em}
-.series :is(.direct:not(.zero), .assisted) b {font-weight: 700}
+.series :is(.direct, .assisted) strong {font-size: 1.34em}
+.series :is(.direct, .assisted) b {font-weight: 700}
 .series .zero strong {
   background: transparent;
   color: inherit;
