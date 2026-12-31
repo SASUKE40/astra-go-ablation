@@ -217,7 +217,7 @@ header h1 img {flex:none}
 :root {--search:#00645c}
 .game-row:has(#gc01) > b {color:var(--search);font-weight:600}
 
-/* Keep all three plots on a common percentage scale. */
+/* Keep both plots on a common percentage scale. */
 .win-rates {
   container: comparison / inline-size;
   --games: 32;
@@ -231,7 +231,8 @@ header h1 img {flex:none}
 .matchups {
   --height: clamp(176px, 28.25cqw, 302px);
   display: grid;
-  grid-template-columns: 32.7% 67.3%;
+  --axis: max(5.7cqw, 41px);
+  grid-template-columns: calc(50% + var(--axis) / 2) 1fr;
   margin: 2.1cqw 0 1.7cqw;
 }
 .results {
@@ -242,17 +243,6 @@ header h1 img {flex:none}
   padding-right: 2.15cqw;
 }
 .results + .results {border-left: var(--line); padding: 0 0 0 2.15cqw}
-.pairs {
-  display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  column-gap: 3.1cqw;
-}
-.pairs .plot + .plot::before {
-  content: "";
-  position: absolute;
-  inset: -1cqw auto 0 -1.55cqw;
-  border-left: var(--faint);
-}
 .results h3 {
   text-align: center;
   margin: 0 0 max(20px, 3.3cqw);
@@ -262,7 +252,8 @@ header h1 img {flex:none}
   letter-spacing: -.03em;
   color: var(--ink);
 }
-.plot {position: relative; margin-left: 5.7cqw}
+.results:first-child {padding-left: var(--axis)}
+.plot {position: relative}
 .scale {
   position: absolute;
   inset: 0 0 auto;
@@ -293,29 +284,28 @@ header h1 img {flex:none}
   grid-template-rows: var(--height) 1fr auto;
   text-align: center;
   line-height: 1.2;
-  font-size: clamp(.84rem, 1.9cqw, 1.25rem);
+  font-size: clamp(.84rem, 2.15cqw, 1.25rem);
 }
 .win-rates .policy {--series: #c62828}
 .win-rates .assisted {--series: #2455bf}
-.win-rates .search-only {--series: var(--search)}
-.win-rates :is(.direct, .policy-only) {--series: #555; --bar-fill: #d6d6d6; --bar-text: #383838}
+.win-rates .direct {--series: #555; --bar-fill: #d6d6d6; --bar-text: #383838}
 .series li {color: var(--series)}
 .series strong {
   grid-row: 1;
   align-self: end;
   height: calc(100% * var(--wins) / var(--games));
-  width: 10.8cqw;
+  width: 15.6cqw;
   justify-self: center;
   border-radius: 3px 3px 0 0;
   background: var(--bar-fill, var(--series));
   line-height: 1.6;
-  font-size: 2.38cqw;
+  font-size: 2.65cqw;
   font-weight: 700;
   letter-spacing: -.03em;
   color: var(--bar-text, white);
 }
-.series :is(.policy, .assisted, .search-only) strong {font-size: 1.34em}
-.series :is(.policy, .assisted, .search-only) b {font-weight: 700}
+.series :is(.policy, .assisted) strong {font-size: 1.34em}
+.series :is(.policy, .assisted) b {font-weight: 700}
 .series .zero strong {
   background: transparent;
   color: inherit;
@@ -326,30 +316,17 @@ header h1 img {flex:none}
 }
 .series b {align-self: center; white-space: nowrap; padding-top: 1.25cqw; letter-spacing: -.025em; font-weight: 600}
 .series li > span {padding-top: .6cqw; font-weight: 500; color: var(--muted); font-size: .94em}
-.pairs .plot {margin: 0}
-.pairs .scale {font-size: 0}
-@container comparison (max-width: 675px) {
+.results + .results .scale {font-size: 0}
+@container comparison (max-width: 540px) {
   .chart-title {padding-bottom: 10px}
   .matchups {display: block; margin: 16px 0; --height: clamp(155px, 51cqw, 240px)}
   .results, .results + .results {display: block; padding: 0; border: 0}
   .results + .results {margin-top: 18px; padding-top: 16px; border-top: var(--line)}
-  .results > .plot, .pairs {margin-left: 41px}
-  .results > .plot .scale, .pairs .plot:first-child .scale {font-size: .76rem}
+  .results:first-child {padding-left: 0}
+  .plot {margin-left: 41px}
+  .results .scale, .results + .results .scale {font-size: .76rem}
   .series li {font-size: clamp(.76rem, 3.8cqw, 1rem)}
-  .series strong {width: 58%; font-size: clamp(.82rem, 4.35cqw, 1.3rem)}
-  .pairs .series li {font-size: min(2.83cqw, 1rem)}
-  .pairs .series strong {width: 92%; font-size: min(3.9cqw, 1.3rem)}
+  .series li strong {width: 30cqw; font-size: clamp(.9rem, 4.8cqw, 1.35rem)}
   .series b {padding-top: 8px}
   .series li > span {padding-top: 4px}
-}
-
-@container comparison (max-width: 430px) {
-  /* Above the two zero values there is room for the tick labels. */
-  .pairs {margin-left: 0}
-  .pairs .plot:first-child .scale span {justify-content: flex-start}
-  .pairs .plot:first-child .scale span::after {flex: 1}
-  .pairs .plot:first-child .scale span:last-child {font-size: 0; gap: 0}
-  .pairs .series li {font-size: 3.12cqw}
-  .pairs .series strong {width: 91%; font-size: 4.15cqw}
-  .pairs .series li > span {font-size: 1.08em}
 }
