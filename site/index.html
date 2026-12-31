@@ -51,13 +51,13 @@ SOFTWARE.
 <meta property="og:title" content="Astra code policy ablation" data-zh-content="Astra code policy 消融实验">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://edward40.com/astra-go-ablation/" data-zh-content="https://edward40.com/astra-go-ablation/?lang=zh">
-<meta property="og:image" content="https://edward40.com/astra-go-ablation/astra-go-comparison-en.png?v=en-pure" data-zh-content="https://edward40.com/astra-go-ablation/astra-go-comparison.png?v=zh-pure">
+<meta property="og:image" content="https://edward40.com/astra-go-ablation/astra-go-comparison-en.png?v=en-pairs" data-zh-content="https://edward40.com/astra-go-ablation/astra-go-comparison.png?v=zh-pairs">
 <meta property="og:image:width" content="2700">
 <meta property="og:image:height" content="1410">
-<meta property="og:image:alt" content="Go win rates against Pachi 500. Weng reported 18.75% for llm teacher and 75% for code policy with MCTS. In the 32-game comparison, llm teacher won 0, llm teacher with MCTS won 23, code policy only won 0, and code policy with MCTS won 22 in Weng’s archive." data-zh-content="围棋对弈胜率。原文中 llm teacher 的胜率为 18.75%，code policy + MCTS 搜索为 75%。在按执子颜色和随机种子匹配的 32 局中，llm teacher 的胜率为 0%（0/32），llm teacher + MCTS 搜索为 71.88%（23/32），code policy only 为 0%（0/32），code policy + MCTS 搜索为 68.75%（22/32，翁家翌棋谱）。">
+<meta property="og:image:alt" content="Go win rates against Pachi 500. Jiayi Weng reported 18.75% for llm teacher and 75% for code policy with MCTS. In my 32 games per method, llm teacher and code policy only both scored 0%. The llm teacher with MCTS won 71.88%, and MCTS alone won 96.88%." data-zh-content="围棋对弈胜率。翁家翌的实验结果为 llm teacher 18.75%，code policy + MCTS 搜索 75%。我的复现结果中，llm teacher 和 code policy only 均为 0%（0/32），llm teacher + MCTS 搜索为 71.88%（23/32），单独使用 MCTS 搜索为 96.88%（31/32）。">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="./fonts/face.css">
-<link rel="stylesheet" href="./style.css?v=languages">
+<link rel="stylesheet" href="./style.css?v=pairs">
 <link rel="icon" href="./go.svg" type="image/svg+xml">
 <style>.panel:has(#gp01:checked) .gp01{display:block}
 .panel:has(#gp02:checked) .gp02{display:block}
@@ -452,7 +452,7 @@ SOFTWARE.
 </header><div class="columns"><section class="compare">
 <section class="win-rates" aria-labelledby="win-title">
   <div class="chart-title">
-    <h2 id="win-title"><a href="./astra-go-comparison-en.png?v=en-pure" data-zh-href="./astra-go-comparison.png?v=zh-pure" aria-label="Open the full-size Go win rate chart" data-zh-aria-label="围棋对弈胜率，查看大图" data-zh="围棋对弈胜率">Go win rates</a></h2>
+    <h2 id="win-title"><a href="./astra-go-comparison-en.png?v=en-pairs" data-zh-href="./astra-go-comparison.png?v=zh-pairs" aria-label="Open the full-size Go win rate chart" data-zh-aria-label="围棋对弈胜率，查看大图" data-zh="围棋对弈胜率">Go win rates</a></h2>
   </div>
   <div class="matchups">
     <section class="results" aria-labelledby="original-results">
@@ -471,22 +471,29 @@ SOFTWARE.
     </section>
     <section class="results" aria-labelledby="matched-results">
       <h3 id="matched-results" data-zh="我的复现结果">My reproduction</h3>
-      <div class="plot">
-        <div class="scale" aria-hidden="true"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div>
-        <ul class="series">
-          <li class="direct zero" style="--wins:0">
-            <b>llm teacher</b><strong>0%</strong><span>0/32</span>
-          </li>
-          <li class="assisted" style="--wins:23">
-            <b>llm teacher<br><span data-zh="+ MCTS 搜索">+ MCTS</span></b><strong>71.88%</strong><span>23/32</span>
-          </li>
-          <li class="policy-only zero" style="--wins:0">
-            <b>code policy<br>only</b><strong>0%</strong><span>0/32</span>
-          </li>
-          <li class="policy" style="--wins:22">
-            <b>code policy<br><span data-zh="+ MCTS 搜索">+ MCTS</span></b><strong>68.75%</strong><span>22/32</span>
-          </li>
-        </ul>
+      <div class="pairs">
+        <div class="plot" role="group" aria-label="Without MCTS" data-zh-aria-label="无 MCTS 搜索">
+          <div class="scale" aria-hidden="true"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div>
+          <ul class="series">
+            <li class="direct zero" style="--wins:0">
+              <b>llm teacher</b><strong>0%</strong><span>0/32</span>
+            </li>
+            <li class="policy-only zero" style="--wins:0">
+              <b>code policy<br>only</b><strong>0%</strong><span>0/32</span>
+            </li>
+          </ul>
+        </div>
+        <div class="plot" role="group" aria-label="With MCTS" data-zh-aria-label="有 MCTS 搜索">
+          <div class="scale" aria-hidden="true"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div>
+          <ul class="series">
+            <li class="assisted" style="--wins:23">
+              <b>llm teacher<br><span data-zh="+ MCTS 搜索">+ MCTS</span></b><strong>71.88%</strong><span>23/32</span>
+            </li>
+            <li class="search-only" style="--wins:31">
+              <b data-zh="MCTS 搜索">MCTS alone</b><strong>96.88%</strong><span>31/32</span>
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
   </div>

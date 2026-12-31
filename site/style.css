@@ -296,7 +296,7 @@ header h1 img {flex:none}
 .matchups {
   --height: clamp(176px, 28.25cqw, 302px);
   display: grid;
-  grid-template-columns: 40% 60%;
+  grid-template-columns: 36.85% 63.15%;
   margin: 2.1cqw 0 1.7cqw;
 }
 .results {
@@ -304,10 +304,23 @@ header h1 img {flex:none}
   grid-template-rows: subgrid;
   grid-row: span 2;
   min-width: 0;
-  padding-right: 2.75cqw;
+  padding-right: 2.15cqw;
 }
-.results + .results {border-left: var(--line); padding: 0 0 0 2.75cqw}
+.results + .results {border-left: var(--line); padding: 0 0 0 2.15cqw}
+.pairs {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 3.1cqw;
+}
+.pairs::after {
+  content: "";
+  position: absolute;
+  inset: -1cqw auto 0 50%;
+  border-left: var(--faint);
+}
 .results h3 {
+  text-align: center;
   margin: 0 0 max(20px, 3.3cqw);
   font-weight: 600;
   font-size: clamp(1.1rem, 2.52cqw, 1.65rem);
@@ -350,6 +363,7 @@ header h1 img {flex:none}
 }
 .win-rates .direct {--series: #c62828}
 .win-rates .assisted {--series: #2455bf}
+.win-rates .search-only {--series: var(--search)}
 .win-rates :is(.policy, .policy-only) {--series: #555; --bar-fill: #d6d6d6; --bar-text: #383838}
 .series li {color: var(--series)}
 .series strong {
@@ -366,8 +380,8 @@ header h1 img {flex:none}
   letter-spacing: -.03em;
   color: var(--bar-text, white);
 }
-.series :is(.direct, .assisted) strong {font-size: 1.34em}
-.series :is(.direct, .assisted) b {font-weight: 700}
+.series :is(.direct, .assisted, .search-only) strong {font-size: 1.34em}
+.series :is(.direct, .assisted, .search-only) b {font-weight: 700}
 .series .zero strong {
   background: transparent;
   color: inherit;
@@ -378,19 +392,19 @@ header h1 img {flex:none}
 }
 .series b {align-self: center; white-space: nowrap; padding-top: 1.25cqw; letter-spacing: -.025em; font-weight: 600}
 .series li > span {padding-top: .6cqw; font-weight: 500; color: var(--muted); font-size: .94em}
-.results + .results .plot {margin: 0}
-.results + .results .scale {font-size: 0}
+.pairs .plot {margin: 0}
+.pairs .scale {font-size: 0}
 @container comparison (max-width: 675px) {
   .chart-title {padding-bottom: 10px}
   .matchups {display: block; margin: 16px 0; --height: clamp(155px, 51cqw, 240px)}
   .results, .results + .results {display: block; padding: 0; border: 0}
   .results + .results {margin-top: 18px; padding-top: 16px; border-top: var(--line)}
-  .plot, .results + .results .plot {margin-left: 41px}
-  .scale, .results + .results .scale {font-size: .76rem}
+  .results > .plot, .pairs {margin-left: 41px}
+  .results > .plot .scale, .pairs .plot:first-child .scale {font-size: .76rem}
   .series li {font-size: clamp(.76rem, 3.8cqw, 1rem)}
   .series strong {width: 58%; font-size: clamp(.82rem, 4.35cqw, 1.3rem)}
-  .results + .results .series li {font-size: min(3.58cqw, 1rem)}
-  .results + .results .series strong {width: 90%; font-size: min(4.25cqw, 1.3rem)}
+  .pairs .series li {font-size: min(3.4cqw, 1rem)}
+  .pairs .series strong {width: 90%; font-size: min(4.2cqw, 1.3rem)}
   .series b {padding-top: 8px}
   .series li > span {padding-top: 4px}
 }
