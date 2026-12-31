@@ -46,7 +46,7 @@ input[type=radio] {position:absolute;inset:0;width:100%;height:100%;opacity:0;cu
 small,.estrow small {font:400 .93rem/1.4 var(--face);color:var(--muted)}
 .position h3 {font-size:1.1rem;letter-spacing:-.02em}
 .position p {font-size:.875rem;color:var(--muted);margin-top:4px}
-.position h3 span,.position p span {color:#828999}
+.position :is(h3,p) span:not([data-zh]) {color:#828999}
 .board-top {flex-wrap:wrap;gap:8px}
 figure {border:var(--faint);border-radius:6px;background:#edeef0;margin:16px auto 12px}
 .board {display:block;width:100%;height:auto}
@@ -57,7 +57,7 @@ figure {border:var(--faint);border-radius:6px;background:#edeef0;margin:16px aut
 .suggested {margin-left:14px;border:1.5px dashed var(--accent);background:transparent;width:12px;height:12px;vertical-align:-1px}
 .outcomes,.isolate {border-top:var(--line);padding:20px 0}
 .key {gap:18px;color:var(--muted);font-size:.875rem}
-.key span {display:flex;align-items:center;gap:6px}
+.key > span {display:flex;align-items:center;gap:6px}
 .key i,.pick span {display:block;width:16px;height:16px;border-radius:50%;border:1.35px solid var(--ink);background:var(--ink)}
 .key .hollow,.pick.loss span {background:transparent;border-color:var(--muted)}
 .group {margin-top:14px;overflow-x:auto;scrollbar-width:thin}
@@ -80,9 +80,9 @@ footer a {white-space:nowrap;text-decoration:underline;text-underline-offset:4px
 .top {font-size:.875rem;color:var(--muted);text-align:right}
 .isolate {margin-top:16px;padding-bottom:0}
 .count {margin:20px 0 10px;font-size:.9rem;color:var(--muted)}
-.count span {display:grid;text-align:center}
-.count span:first-child {color:var(--accent);text-align:left}
-.count span:last-child {text-align:right}
+.count > span {display:grid;text-align:center}
+.count > span:first-child {color:var(--accent);text-align:left}
+.count > span:last-child {text-align:right}
 .count b {grid-row:1;font-size:1.75rem;line-height:1.15;font-weight:600}
 .split {display:flex;height:15px;gap:2px;margin-bottom:18px}
 .split i {background:var(--ink)}
@@ -94,6 +94,10 @@ footer a {white-space:nowrap;text-decoration:underline;text-underline-offset:4px
 .diff b {font-weight:600}
 .ab .inspector .line {justify-content:center;margin-bottom:12px}
 .ab .switch span {padding:8px 11px}
+@media(max-width:390px){
+  html:lang(en) .ab .switch span {padding-inline:7px;font-size:.765rem}
+  html:lang(en) .count {font-size:.75rem}
+}
 select {appearance:none;background:var(--paper) url('./chevron.svg') no-repeat right 13px center;background-size:14px;border:var(--line);border-radius:6px;padding:8px 34px 8px 12px;color:var(--ink);width:100%;font:500 .94rem var(--face)}
 .branch {gap:8px;padding:5px 0;font-size:.9rem}
 .branch b {color:var(--paper);background:var(--ink);font-size:.77rem;border-radius:50%;width:19px;height:19px;line-height:19px;text-align:center}
@@ -167,14 +171,45 @@ select {appearance:none;background:var(--paper) url('./chevron.svg') no-repeat r
 .switch input:focus-visible+span {outline-color:#d96135}
 h1,h2 {text-wrap:balance;letter-spacing:-.035em}
 header {flex-wrap:wrap}
+.languages:not([hidden]) {display:flex; align-items:center; gap:2px; padding:3px; border-radius:6px; background:#e9ebee; flex-shrink:0}
+.languages button {border:0; padding:7px 12px; font:500 .875rem/1.3 var(--face); color:var(--muted); cursor:pointer; background:transparent; border-radius:4px}
+.languages button:hover {background:#e2e5ea}
+.languages button[aria-pressed=true] {background:var(--ink); color:var(--paper)}
+.languages abbr {display:none}
+@media(max-width:560px){
+  header {flex-wrap:nowrap}
+  header h1 span {text-wrap:balance}
+  .languages button {padding:7px 9px; font-size:.8rem}
+  .languages button span {display:none}
+  .languages abbr {display:inline}
+}
 .line small {font-size:.88rem}
 .compare .line {margin-bottom:12px}
 .compare h3 {font-size:1rem;margin:20px 0 6px}
 #ablation {margin-top:22px;border-top:var(--line);padding-top:22px;scroll-margin-top:12px}
-.effect {display:grid;grid-template-columns:1fr 140px 90px 155px;gap:12px;align-items:center;padding:11px 0;font-size:1.05rem;font-weight:500}
-.effect+.effect {border-top:var(--faint)}
-.effect strong,.effect small {text-align:right}
-.effect strong {font-weight:600;font-size:1.26rem;white-space:nowrap}
+#ablation table {
+  width:100%;
+  border-collapse:collapse;
+  margin-top:8px;
+  font-size:clamp(.92rem, 1.28vw, 1.05rem);
+}
+#ablation :is(th,td) {padding:10px 0 10px 12px; text-align:right; white-space:nowrap; font-weight:500}
+#ablation th:first-child {padding-left:0; text-align:left}
+#ablation thead th {color:var(--muted); font-size:.89em; border-bottom:var(--line)}
+#ablation tbody tr+tr {border-top:var(--faint)}
+#ablation td:nth-child(3) {font-weight:650}
+#ablation [data-condition=direct] th {color:#c62828}
+#ablation [data-condition=direct] td:last-child {color:var(--muted); font-size:.9em}
+#ablation [data-condition=assisted] th {color:#2455bf}
+#ablation [data-condition^=policy] th {color:#555}
+#ablation [data-condition=search-only] {color:var(--search)}
+#ablation [data-condition=search-only] > * {font-weight:650}
+@media(max-width:560px){
+  #ablation table {font-size:clamp(.78rem, 3.68vw, .92rem)}
+  #ablation :is(th,td) {padding:8px 0 8px 5px}
+  #ablation th span {display:block}
+  :lang(zh) #ablation thead th span:last-child {margin-right:-.45em}
+}
 .tree {width:100%;display:block;border-top:var(--faint);margin-top:14px;padding-top:10px}
 .ab {border-top:var(--line)}
 .ab .isolate {margin:0;padding:0;border:0}
@@ -195,9 +230,6 @@ svg text {font-family:var(--face)}
 }
 @media(max-width:740px){
  .ab figure {margin-top:12px}
- .effect {font-size:.93rem;grid-template-columns:1fr 125px;gap:4px 8px}
- .effect strong {font-size:.93rem}
- .effect small {font-size:.8rem}
  .ab .estrow {grid-template-columns:1fr 42px 44px 103px;font-size:.8rem;gap:6px}
  .ab .estrow small {font-size:.77rem}
  .ab .compare h3 {font-size:1rem}
@@ -248,20 +280,7 @@ header h1 img {flex:none}
  .compare>.line h2 {font-size:1.18rem}
 }
 :root {--search:#00645c}
-.effect[data-condition=search-only] {color:var(--search);font-weight:600}
-.effect[data-condition=search-only] small {color:inherit}
-.effect[data-condition=search-only] strong {font-weight:700}
 .game-row:has(#gc01) > b {color:var(--search);font-weight:600}
-
-.effect[data-condition=policy] span {color:#555;font-weight:600}
-.effect .absolute,.effect .change {white-space:nowrap}
-.effect .absolute {text-align:right}
-@media(max-width:740px){
- #ablation .line {align-items:baseline}
- .effect .absolute {grid-row:2;grid-column:1;text-align:left}
- .effect .change {grid-row:2;grid-column:2}
- .effect strong {grid-row:1;grid-column:2}
-}
 
 /* Keep both plots on a common percentage scale. */
 .win-rates {
@@ -277,7 +296,7 @@ header h1 img {flex:none}
 .matchups {
   --height: clamp(176px, 28.25cqw, 302px);
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 40% 60%;
   margin: 2.1cqw 0 1.7cqw;
 }
 .results {
@@ -324,20 +343,20 @@ header h1 img {flex:none}
 }
 .series li {
   display: grid;
-  grid-template-rows: var(--height) auto auto;
+  grid-template-rows: var(--height) 1fr auto;
   text-align: center;
   line-height: 1.2;
   font-size: clamp(.84rem, 1.9cqw, 1.25rem);
 }
 .win-rates .direct {--series: #c62828}
 .win-rates .assisted {--series: #2455bf}
-.win-rates .policy {--series: #555; --bar-fill: #d6d6d6; --bar-text: #383838}
+.win-rates :is(.policy, .policy-only) {--series: #555; --bar-fill: #d6d6d6; --bar-text: #383838}
 .series li {color: var(--series)}
 .series strong {
   grid-row: 1;
   align-self: end;
   height: calc(100% * var(--wins) / var(--games));
-  width: 12cqw;
+  width: 11.3cqw;
   justify-self: center;
   border-radius: 3px 3px 0 0;
   background: var(--bar-fill, var(--series));
@@ -358,7 +377,7 @@ header h1 img {flex:none}
   transform: translateY(1px);
 }
 .series b {align-self: center; white-space: nowrap; padding-top: 1.25cqw; letter-spacing: -.025em; font-weight: 600}
-.series span {padding-top: .6cqw; font-weight: 500; color: var(--muted); font-size: .94em}
+.series li > span {padding-top: .6cqw; font-weight: 500; color: var(--muted); font-size: .94em}
 .results + .results .plot {margin: 0}
 .results + .results .scale {font-size: 0}
 @container comparison (max-width: 675px) {
@@ -370,16 +389,13 @@ header h1 img {flex:none}
   .scale, .results + .results .scale {font-size: .76rem}
   .series li {font-size: clamp(.76rem, 3.8cqw, 1rem)}
   .series strong {width: 58%; font-size: clamp(.82rem, 4.35cqw, 1.3rem)}
-  .results + .results strong {width: 80%}
+  .results + .results .series li {font-size: min(3.58cqw, 1rem)}
+  .results + .results .series strong {width: 90%; font-size: min(4.25cqw, 1.3rem)}
   .series b {padding-top: 8px}
-  .series :is(.policy, .assisted) b {font-size: min(1em, 3.64cqw)}
-  .series span {padding-top: 4px}
+  .series li > span {padding-top: 4px}
 }
 
 @media (max-width: 390px) {
   .diff {grid-template-columns: 1fr 90px 102px; gap: 4px}
   .diff b {font-size: .75rem}
-  .effect {grid-template-columns: 1fr 110px}
-  .effect strong {font-size: .83rem}
-  .effect span {font-size: .85rem}
 }
